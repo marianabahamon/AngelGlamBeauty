@@ -23,5 +23,8 @@ app.use((err, _req, res, _next) => {
 });
 
 mongoose.connect(process.env.MONGODB_URI)
-  .then(() => app.listen(process.env.PORT || 3000, () => console.log('API lista')))
+  .then(async () => {
+    await require('./src/seed').sembrar(); // carga los productos la primera vez
+    app.listen(process.env.PORT || 3000, () => console.log('API lista'));
+  })
   .catch(e => { console.error('No se pudo conectar a MongoDB:', e.message); process.exit(1); });
