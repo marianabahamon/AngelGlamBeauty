@@ -115,3 +115,20 @@ input[type=color]{padding:.15rem;height:2.5rem}
 
 .prod .foto{aspect-ratio:4/3;background:#ECECEA}
 .prod .foto img{object-position:center}
+
+/* Contacto y chatbot */
+.contacto{max-width:560px}
+.contacto .btn{margin-top:1rem}
+textarea{display:block;width:100%;margin-top:.25rem;padding:.6rem .7rem;border:1px solid #cdb3b8;border-radius:6px;font:inherit;background:#fff;resize:vertical}
+.bien{color:#1b6b3a}
+.chat-btn{position:fixed;right:1.2rem;bottom:1.2rem;z-index:7;background:#000;color:#fff;border:1px solid #fff;padding:.7rem 1.2rem;border-radius:99px;box-shadow:0 4px 14px rgba(0,0,0,.3)}
+.chat{position:fixed;right:1.2rem;bottom:4.6rem;width:min(360px,calc(100% - 2.4rem));height:min(460px,70vh);background:var(--blanco);border:1px solid var(--linea);border-radius:12px;z-index:7;display:none;flex-direction:column;overflow:hidden;box-shadow:0 8px 28px rgba(0,0,0,.25)}
+.chat.on{display:flex}
+.chat-cab{background:#000;color:#fff;padding:.8rem 1rem}
+.chat-log{flex:1;overflow:auto;padding:1rem;display:flex;flex-direction:column;gap:.6rem}
+.msg{max-width:85%;padding:.5rem .8rem;border-radius:12px;background:var(--rosa);white-space:pre-wrap}
+.msg.yo{align-self:flex-end;background:#000;color:#fff}
+.msg.err{color:#b3261e}
+.chat form{display:flex;gap:.5rem;padding:.7rem;border-top:1px solid var(--linea)}
+.chat form input{margin:0}
+.chat form .btn{padding:.5rem 1rem}

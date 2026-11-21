@@ -54,9 +54,19 @@
       <p><b>Hechos con cuidado.</b> Lotes pequeños, envases reciclables y envíos a toda Colombia.</p>
     </div>
   </section>
+<section id="contacto" class="seccion">
+    <h2>Escríbenos</h2>
+    <form id="formContacto" class="contacto">
+      <label>Nombre<input name="nombre" required maxlength="80"></label>
+      <label>Correo<input type="email" name="email" required></label>
+      <label>Mensaje<textarea name="mensaje" rows="4" required minlength="5" maxlength="1000"></textarea></label>
+      <p class="err" id="estadoContacto" role="status"></p>
+      <button class="btn">Enviar mensaje</button>
+    </form>
+  </section>
 </main>
 
-<footer id="contacto">
+<footer id="pie">
   <div>
     <img class="pie-logo" src="logo.jpg" alt="Angel Glam" width="90" height="90">
     <b>Angel Glam Beauty</b>
@@ -149,8 +159,10 @@
     <p class="err" id="errAdmin"></p>
     <button class="btn full">Agregar al catálogo</button>
   </form>
-  <h3 class="sub">Productos que has agregado</h3>
+  <h3 class="sub">Productos del catálogo</h3>
   <div id="listaAdmin"></div>
+  <h3 class="sub">Mensajes de clientes</h3>
+  <div id="listaMensajes"></div>
   <datalist id="cats"></datalist>
 </dialog>
 
@@ -160,6 +172,13 @@
   <p id="textoOk"></p>
   <button class="btn full" data-cerrar>Seguir comprando</button>
 </dialog>
+
+<button id="chatBtn" class="chat-btn" aria-label="Hablar con la asesora de belleza">Asesora Ángel</button>
+<section id="chatPanel" class="chat" aria-label="Asesora virtual">
+  <div class="chat-cab"><b>Ángel, tu asesora de belleza</b></div>
+  <div id="chatLog" class="chat-log"></div>
+  <form id="chatForm"><input id="chatInput" placeholder="Pregúntame por un producto" maxlength="300" autocomplete="off"><button class="btn">Enviar</button></form>
+</section>
 
 <div class="aviso" id="aviso" role="status"></div>
 <script src="script.js"></script>
