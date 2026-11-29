@@ -70,7 +70,7 @@ $("#filtros").addEventListener("click", e => { if (e.target.dataset.f) { filtro 
 $("#grilla").addEventListener("click", e => { if (e.target.dataset.add) agregar(e.target.dataset.add) });
 
 /* ---------- Carrito ---------- */
-const subtotal = () => carrito.reduce((s, i) => s + PRODUCTOS.find(p => p.id === i.id).p * i.q, 0);
+const subtotal = () => carrito.reduce((s, i) => { const p = PRODUCTOS.find(x => x.id === i.id); return p ? s + p.p * i.q : s }, 0);
 function guardarCarrito() { localStorage.setItem("agb_carrito", JSON.stringify(carrito)); pintarCarrito() }
 function agregar(id) {
   const it = carrito.find(i => i.id === id);
@@ -82,6 +82,7 @@ function pintarCarrito() {
   $("#total").textContent = cop(subtotal());
   $("#items").innerHTML = carrito.length ? carrito.map(i => {
     const p = PRODUCTOS.find(x => x.id === i.id);
+         if (!p) return "";
     return `<div class="item"><div><b>${esc(p.n)}</b><br>${cop(p.p)}</div><b>${cop(p.p * i.q)}</b>
     <div class="cant"><button data-m="${esc(i.id)}">−</button>${i.q}<button data-s="${esc(i.id)}">+</button></div>
     <button class="quitar" data-q="${esc(i.id)}">Quitar</button></div>`;
